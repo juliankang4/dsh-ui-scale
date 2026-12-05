@@ -34,6 +34,12 @@ const ko: Record<ScaleKey, string> = {
   input: '화면 배율(퍼센트)',
   presets: '배율 프리셋',
 }
+const ru: Record<ScaleKey, string> = {
+  title: 'Масштаб интерфейса',
+  description: 'Масштабирует весь интерфейс, включая меню и всплывающие окна',
+  input: 'Масштаб интерфейса в процентах',
+  presets: 'Готовые значения масштаба',
+}
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -267,6 +273,7 @@ export function apply(ctx: Context): void {
 
   ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'ui-scale: en/zh strings')
   ctx.effect(() => ctx.locale.register(NS, 'ko', ko), 'ui-scale: ko strings')
+  ctx.effect(() => ctx.locale.register(NS, 'ru', ru), 'ui-scale: ru strings')
   ctx.slots.inject('settings.general.item', () =>
     ctx.slots.register(
       {
